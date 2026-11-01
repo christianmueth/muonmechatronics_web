@@ -1,29 +1,51 @@
 import type { Metadata } from "next";
+import { Orbitron, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+
 export const metadata: Metadata = {
-  title: "Christian Mueth's Blog",
+  metadataBase: new URL("https://muonmechatronics.com"),
+  title: "Muon Mechatronics | AI Product Ecosystem",
   description:
-    "Personal essays and working notes by Christian Mueth on technology, learning, and creativity.",
-  applicationName: "Christian Mueth's Blog",
+    "Muon Mechatronics builds AI products for learning, organization, creativity, and everyday decision-making.",
+  applicationName: "Muon Mechatronics",
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
-  keywords: ["Christian Mueth", "blog", "technology", "learning", "creativity"],
+  keywords: [
+    "Muon Mechatronics",
+    "AI products",
+    "QuickStud-E",
+    "Mate-E",
+    "SingSong-E",
+    "SmartArts-E",
+    "SmartMove-E",
+    "Currents-E",
+  ],
   openGraph: {
-    title: "Christian Mueth's Blog",
+    title: "Muon Mechatronics",
     description:
-      "Personal essays and working notes by Christian Mueth.",
-    siteName: "Christian Mueth's Blog",
+      "A family of AI products designed to help people learn, think, create, and accomplish more.",
+    url: "https://muonmechatronics.com",
+    siteName: "Muon Mechatronics",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Christian Mueth's Blog",
+    title: "Muon Mechatronics",
     description:
-      "Personal essays and working notes by Christian Mueth.",
+      "A family of AI products designed to help people learn, think, create, and accomplish more.",
   },
 };
 
@@ -34,7 +56,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={`${orbitron.variable} ${spaceGrotesk.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }

@@ -26,8 +26,6 @@ LightZero_MachineLearning_experiments/
 # misc
 .DS_Store
 *.pem
-~$*.docx
-lego_humor/
 
 # debug
 npm-debug.log*

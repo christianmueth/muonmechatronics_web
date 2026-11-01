@@ -1,90 +1,130 @@
 import Image from "next/image";
-import Link from "next/link";
-import SiteNavbar from "./SiteNavbar";
-import blogLogo from "../christianmuethblog_logo.png";
-import profilePicture from "../AI_profile_pic.png";
-import writings from "./writing/content.json";
-
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
+import logo from "../muon_logo.png";
+import { navigationLinks, platformProof, products } from "./siteContent";
 
 export default function Home() {
   return (
     <main className="shell">
-      <SiteNavbar />
+      <section className="hero">
+        <nav className="topbar">
+          <span className="brand-mark">Muon Mechatronics</span>
+          <div className="nav-links" aria-label="Primary navigation">
+            {navigationLinks.map((item) => (
+              <a key={item.href} href={item.href} className="nav-link">
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
 
-      <section id="top" className="hero-layout">
-        <div className="blog-hero">
-          <Image
-            src={blogLogo}
-            alt="Christian Mueth's Blog"
-            className="hero-logo"
-            priority
-          />
-          <h1>Christian Mueth&apos;s Blog</h1>
-          <p className="lede">
-            Content on technology, learning, creative writing, and making things.
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">AI product company</p>
+            <h1>AI products for the robotics era.</h1>
+            <p className="lede">
+              Muon Mechatronics builds AI software that helps people learn,
+              organize, create, and make better decisions. We design practical
+              digital companions with a robotics-era sensibility: clear,
+              capable, and built to do useful work.
+            </p>
+
+            <div className="cta-row">
+              <a href="#products" className="primary-cta">
+                View products
+              </a>
+              <a href="mailto:christianmueth@muonmechatronics.com" className="secondary-cta">
+                Contact Muon
+              </a>
+            </div>
+
+            <ul className="signal-list" aria-label="Platform highlights">
+              {platformProof.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="hero-card">
+            <div className="logo-wrap">
+              <Image
+                src={logo}
+                alt="Muon Mechatronics logo"
+                priority
+                className="hero-logo"
+              />
+            </div>
+            <div className="status-panel">
+              <span>Focus</span>
+              <strong>AI companions for learning, work, creativity, and life</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="products" className="section-block">
+        <div className="section-heading">
+          <p className="eyebrow">Products</p>
+          <h2>Six products. One focus: useful AI software.</h2>
+        </div>
+
+        <div className="product-grid">
+          {products.map((item) => (
+            <a
+              key={item.title}
+              href={item.href}
+              className={`info-card product-card accent-${item.accent}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div className="product-topline">
+                <span className="product-badge">{item.tagline}</span>
+                <span className="product-open">Open</span>
+              </div>
+              <div className="product-image-wrap">
+                <Image
+                  src={item.image}
+                  alt={`${item.title} brand artwork`}
+                  width={320}
+                  height={320}
+                  className="product-art"
+                />
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-block">
+        <div className="section-heading compact">
+          <p className="eyebrow">What we do</p>
+          <h2>We ship AI products with real software underneath them.</h2>
+        </div>
+
+        <div className="stack-grid">
+          {platformProof.map((item) => (
+            <div key={item} className="bullet-item stack-item">
+              <span className="bullet-glow" />
+              <p>{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" className="contact-panel">
+        <div>
+          <p className="eyebrow">Contact</p>
+          <h2>Build with an AI product company shaped by software and robotics.</h2>
+          <p>
+            Reach out for product partnerships, applied AI collaboration, or
+            serious conversations about software that helps people do more.
           </p>
         </div>
 
-        <div className="profile-bubble">
-          <Image
-            src={profilePicture}
-            alt="Christian Mueth"
-            className="profile-picture"
-            priority
-          />
-        </div>
-
-        <nav className="social-links" aria-label="Christian Mueth links">
-          <a href="https://muonmechatronics.com" className="social-link" target="_blank" rel="noreferrer">
-            Muon Mechatronics (Software Business)
-          </a>
-          <a href="https://www.youtube.com/@ChristianMueth" className="social-link" target="_blank" rel="noreferrer">
-            YouTube
-          </a>
-          <a href="https://github.com/christianmueth" className="social-link" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/christianmueth" className="social-link" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a href="https://x.com/ChristianMueth" className="social-link" target="_blank" rel="noreferrer">
-            X / Twitter
-          </a>
-        </nav>
-      </section>
-
-      <section className="latest-articles" aria-labelledby="latest-science-tech">
-        <div className="latest-heading">
-          <h2 id="latest-science-tech">Latest from Science and Tech</h2>
-          <Link href="/writing" className="latest-link">View all</Link>
-        </div>
-        <div className="latest-grid">
-          {writings.slice(0, 3).map((writing) => (
-            <Link key={writing.slug} href={`/writing/${writing.slug}`} className="latest-card">
-              {writing.images[0] ? (
-                <Image
-                  src={writing.images[0]}
-                  alt=""
-                  width={720}
-                  height={420}
-                  className="latest-card-image"
-                />
-              ) : null}
-              <div className="latest-card-content">
-                <time dateTime={writing.date}>
-                  {dateFormatter.format(new Date(`${writing.date}T00:00:00Z`))}
-                </time>
-                <h3>{writing.title}</h3>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <a className="primary-cta large" href="mailto:christianmueth@muonmechatronics.com">
+          christianmueth@muonmechatronics.com
+        </a>
       </section>
     </main>
   );
