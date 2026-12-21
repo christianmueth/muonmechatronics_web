@@ -1,131 +1,129 @@
 import Image from "next/image";
-import logo from "../muon_logo.png";
-import { navigationLinks, platformProof, products } from "./siteContent";
+import type { CSSProperties } from "react";
+import HeroStage from "./components/HeroStage";
+import Lights from "./components/Lights";
+import { CONTACT_EMAIL, loop, products } from "./siteContent";
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Muon Mechatronics",
+  url: "https://www.muonmechatronics.com/",
+  logo: "https://www.muonmechatronics.com/icon.png",
+  email: CONTACT_EMAIL,
+  description: "Muon Mechatronics builds AI software for work, study, art, video, music and money.",
+};
 
 export default function Home() {
   return (
-    <main className="shell">
-      <section className="hero">
-        <nav className="topbar">
-          <span className="brand-mark">Muon Mechatronics</span>
-          <div className="nav-links" aria-label="Primary navigation">
-            {navigationLinks.map((item) => (
-              <a key={item.href} href={item.href} className="nav-link">
-                {item.label}
+    <>
+      <Lights />
+      <a className="skip-link" href="#main">Skip to content</a>
+
+      <header className="topbar">
+        <a href="#top" className="brand" aria-label="Muon Mechatronics, back to top">
+          <Image src="/brand/muon-mark.webp" alt="" width={358} height={480} className="brand-mark" sizes="40px" />
+          <span>Muon <span className="brand-second">Mechatronics</span></span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="#products">Products</a>
+          <a href="#how">How it works</a>
+          <a href="#contact" className="nav-contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section id="top" className="hero">
+          <div className="hero-copy">
+            <h1>We build AI software that <em>does the work.</em></h1>
+            <p className="lede">
+              Six AI products for work, study, art, video, music and money. Tell one what you need and get back something you can use.
+            </p>
+            <div className="actions">
+              <a href="#products" className="button button-main">See the products</a>
+              <a href="#contact" className="button">Contact us</a>
+            </div>
+          </div>
+          <HeroStage />
+        </section>
+
+        <section id="products" className="section">
+          <h2 className="rise">Six products, one family</h2>
+          <div className="cards">
+            {products.map((product) => (
+              <a
+                key={product.title}
+                href={product.href}
+                target="_blank"
+                rel="noreferrer"
+                data-glow
+                className="card rise"
+                style={{ "--light": product.color, "--tile": product.tile } as CSSProperties}
+              >
+                <span className="card-art">
+                  <Image src={product.image} alt="" width={560} height={560} sizes="(max-width: 640px) 90vw, 300px" />
+                </span>
+                <span className="card-body">
+                  <span className="card-tag">{product.tagline}</span>
+                  <h3>{product.title}</h3>
+                  <span className="card-text">{product.text}</span>
+                  <span className="card-open">
+                    Open {product.title}
+                    <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+                  </span>
+                </span>
               </a>
             ))}
           </div>
-        </nav>
+        </section>
 
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">AI product company</p>
-            <h1>AI products for the robotics era.</h1>
-            <p className="lede">
-              Muon Mechatronics builds AI software that helps people learn,
-              organize, create, and make better decisions. We design practical
-              digital companions with a robotics-era sensibility: clear,
-              capable, and built to do useful work.
-            </p>
-
-            <div className="cta-row">
-              <a href="#products" className="primary-cta">
-                View products
-              </a>
-              <a href="mailto:christianmueth@muonmechatronics.com" className="secondary-cta">
-                Contact Muon
-              </a>
-            </div>
-
-            <ul className="signal-list" aria-label="Platform highlights">
-              {platformProof.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
+        <section id="how" className="section">
+          <div className="section-head rise">
+            <h2>Why a software company is called Mechatronics</h2>
+            <p>Mechatronics makes parts sense, decide and act as one machine. Our software works the same way.</p>
           </div>
+          <ol className="loop rise">
+            {loop.map((stage, index) => (
+              <li key={stage.id} data-glow className="stage-card" style={{ "--step": index } as CSSProperties}>
+                <span className="stage-icon" aria-hidden="true"><StageIcon id={stage.id} /></span>
+                <h3>{stage.title}</h3>
+                <p>{stage.text}</p>
+                <ul aria-label={`Built with, ${stage.title}`}>
+                  {stage.built.map((name) => <li key={name}>{name}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <div className="hero-card">
-            <div className="logo-wrap">
-              <Image
-                src={logo}
-                alt="Muon Mechatronics logo"
-                priority
-                className="hero-logo"
-              />
-            </div>
-            <div className="status-panel">
-              <span>Focus</span>
-              <strong>AI companions for learning, work, creativity, and life</strong>
-            </div>
+        <section id="contact" className="contact rise" data-glow>
+          <Image src="/brand/muon-mark.webp" alt="" width={358} height={480} className="contact-mark" sizes="180px" />
+          <div>
+            <h2>Have something for us to build?</h2>
+            <p>Write to us about partnerships, applied AI projects or any of the products.</p>
+            <a className="button button-main" href={`mailto:${CONTACT_EMAIL}`}><span>{CONTACT_EMAIL.split("@")[0]}@<wbr />{CONTACT_EMAIL.split("@")[1]}</span></a>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <section id="products" className="section-block">
-        <div className="section-heading">
-          <p className="eyebrow">Products</p>
-          <h2>Six products. One focus: useful AI software.</h2>
-        </div>
-
-        <div className="product-grid">
-          {products.map((item) => (
-            <a
-              key={item.title}
-              href={item.href}
-              className={`info-card product-card accent-${item.accent}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div className="product-topline">
-                <span className="product-badge">{item.tagline}</span>
-                <span className="product-open">Open</span>
-              </div>
-              <div className="product-image-wrap">
-                <Image
-                  src={item.image}
-                  alt={`${item.title} brand artwork`}
-                  width={320}
-                  height={320}
-                  className="product-art"
-                />
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </a>
+      <footer className="footer">
+        <p>© {new Date().getFullYear()} Muon Mechatronics</p>
+        <ul>
+          {products.map((product) => (
+            <li key={product.title}><a href={product.href} target="_blank" rel="noreferrer">{product.title}</a></li>
           ))}
-        </div>
-      </section>
-
-      <section className="section-block">
-        <div className="section-heading compact">
-          <p className="eyebrow">What we do</p>
-          <h2>We ship AI products with real software underneath them.</h2>
-        </div>
-
-        <div className="stack-grid">
-          {platformProof.map((item) => (
-            <div key={item} className="bullet-item stack-item">
-              <span className="bullet-glow" />
-              <p>{item}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="contact" className="contact-panel">
-        <div>
-          <p className="eyebrow">Contact</p>
-          <h2>Build with an AI product company shaped by software and robotics.</h2>
-          <p>
-            Reach out for product partnerships, applied AI collaboration, or
-            serious conversations about software that helps people do more.
-          </p>
-        </div>
-
-        <a className="primary-cta large" href="mailto:christianmueth@muonmechatronics.com">
-          christianmueth@muonmechatronics.com
-        </a>
-      </section>
-    </main>
+        </ul>
+      </footer>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
+    </>
   );
+}
+
+function StageIcon({ id }: { id: string }) {
+  const paths: Record<string, string> = {
+    sense: "M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24Zm20 6a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z",
+    decide: "M24 18a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM24 4v8m0 24v8M4 24h8m24 0h8M10 10l6 6m16 16 6 6M38 10l-6 6M16 32l-6 6",
+    act: "M27 4 10 27h12l-2 17 18-24H25l2-16Z",
+  };
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" strokeLinejoin="round"><path d={paths[id]} /></svg>;
 }
