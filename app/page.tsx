@@ -80,7 +80,7 @@ export default function Home() {
         <section id="how" className="section">
           <div className="section-head rise">
             <h2>Why a software company is called Mechatronics</h2>
-            <p>Mechatronics makes parts sense, decide and act as one machine. Our software works the same way.</p>
+            <p>Mechatronics is where software, electronics and hardware meet. That is our expertise: we understand technology as a whole, and we build AI software with the whole system in mind.</p>
           </div>
           <ol className="loop rise">
             {loop.map((stage, index) => (

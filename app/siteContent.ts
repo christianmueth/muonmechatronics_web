@@ -77,7 +77,7 @@ export const products: Product[] = [
   },
 ];
 
-/** Mechatronics is sensing, deciding and acting as one system. The software works the same way. */
+/** How the software works, in the three stages of any mechatronic system. */
 export const loop = [
   {
     id: "sense",
