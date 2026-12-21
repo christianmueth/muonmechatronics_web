@@ -1,64 +1,31 @@
-import type { Metadata } from "next";
-import { Orbitron, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 
-const orbitron = Orbitron({
-  subsets: ["latin"],
-  variable: "--font-display",
-});
+/** Rounded and geometric, like the lettering in the logo. */
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-main" });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-body",
-});
+const TITLE = "Muon Mechatronics | AI Software for Work, Study and Creativity";
+const DESCRIPTION =
+  "Muon Mechatronics builds AI software that does the work: Mate-E, QuickStud-E, SmartArts-E, SmartMove-E, SingSong-E and Currents-E.";
+const SHARE_IMAGE = { url: "/share-card.jpg", type: "image/jpeg", width: 1200, height: 630, alt: "Muon Mechatronics: AI software that does the work" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://muonmechatronics.com"),
-  title: "Muon Mechatronics | AI Product Ecosystem",
-  description:
-    "Muon Mechatronics builds AI products for learning, organization, creativity, and everyday decision-making.",
+  metadataBase: new URL("https://www.muonmechatronics.com"),
+  title: TITLE,
+  description: DESCRIPTION,
   applicationName: "Muon Mechatronics",
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
-  },
-  keywords: [
-    "Muon Mechatronics",
-    "AI products",
-    "QuickStud-E",
-    "Mate-E",
-    "SingSong-E",
-    "SmartArts-E",
-    "SmartMove-E",
-    "Currents-E",
-  ],
-  openGraph: {
-    title: "Muon Mechatronics",
-    description:
-      "A family of AI products designed to help people learn, think, create, and accomplish more.",
-    url: "https://muonmechatronics.com",
-    siteName: "Muon Mechatronics",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Muon Mechatronics",
-    description:
-      "A family of AI products designed to help people learn, think, create, and accomplish more.",
-  },
+  alternates: { canonical: "/" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/", siteName: "Muon Mechatronics", type: "website", images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#040812", colorScheme: "dark" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${orbitron.variable} ${spaceGrotesk.variable}`}>
-        {children}
-      </body>
+      <body className={outfit.variable}>{children}</body>
     </html>
   );
 }
