@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import HeroStage from "./components/HeroStage";
 import Lights from "./components/Lights";
-import { CONTACT_EMAIL, loop, products } from "./siteContent";
+import { CONTACT_EMAIL, loop, principles, products } from "./siteContent";
 
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
@@ -27,7 +27,7 @@ export default function Home() {
         </a>
         <nav aria-label="Primary">
           <a href="#products">Products</a>
-          <a href="#how">How it works</a>
+          <a href="#about">About</a>
           <a href="#contact" className="nav-contact">Contact</a>
         </nav>
       </header>
@@ -77,11 +77,46 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="how" className="section">
+        <section id="about" className="section">
           <div className="section-head rise">
-            <h2>Why a software company is called Mechatronics</h2>
+            <p className="eyebrow">About Muon Mechatronics</p>
+            <h2>Step into the robotic world of mechatronics</h2>
             <p>Mechatronics is where software, electronics and hardware meet. That is our expertise: we understand technology as a whole, and we build AI software with the whole system in mind.</p>
           </div>
+
+          <div className="about-grid">
+            <div data-glow className="about-panel rise">
+              <h3>Who we are</h3>
+              <p>
+                Muon Mechatronics is an independent software company founded by Christian Mueth, a Virginia Tech engineer and former JPMorgan Chase software engineer.
+              </p>
+              <p>
+                We build a family of six AI products, each for a different part of life: work, study, art, video, music and money. Each one takes a plain request and hands back something finished, so you spend your time on the parts only you can do.
+              </p>
+              <p>
+                Every product is designed, built and run by us, from the interface to the AI behind it, and we answer our own email.
+              </p>
+            </div>
+
+            <dl data-glow className="readout rise" aria-label="Muon Mechatronics at a glance">
+              <div><dt>Products live</dt><dd className="readout-big">06</dd></div>
+              <div><dt>Fields</dt><dd>Work · Study · Art · Video · Music · Money</dd></div>
+              <div><dt>Founder</dt><dd>Christian Mueth</dd></div>
+              <div><dt>Every product runs</dt><dd>Sense <span aria-hidden="true">→</span> Decide <span aria-hidden="true">→</span> Act</dd></div>
+              <div><dt>Contact</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL.split("@")[0]}@<wbr />{CONTACT_EMAIL.split("@")[1]}</a></dd></div>
+            </dl>
+          </div>
+
+          <ul className="principles rise" aria-label="How we build">
+            {principles.map((item) => (
+              <li key={item.title} data-glow>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="loop-title rise">How every product works: the three stages of a mechatronic system</h3>
           <ol className="loop rise">
             {loop.map((stage, index) => (
               <li key={stage.id} data-glow className="stage-card" style={{ "--step": index } as CSSProperties}>

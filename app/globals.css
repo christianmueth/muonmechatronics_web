@@ -253,7 +253,26 @@ img { max-width: 100%; height: auto; }
 .card:nth-child(-n + 2) .card-body { padding: 18px 14px 14px 24px; }
 
 /* Sense, decide, act: a light runs along the row and lights each stage as it passes. */
-.loop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin-top: 40px; }
+/* About: who we are, a readout of the company, how we build. */
+.eyebrow { color: var(--gold); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem !important; letter-spacing: 0.18em; text-transform: uppercase; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; margin-top: 40px; }
+.about-panel { display: grid; align-content: start; gap: 14px; padding: clamp(24px, 3vw, 36px); }
+.about-panel h3, .principles h3 { font-size: 1.45rem; font-weight: 650; letter-spacing: -0.01em; }
+.about-panel p { color: var(--muted); }
+.readout { --light: var(--gold); display: grid; align-content: start; margin: 0; padding: 10px clamp(20px, 2.6vw, 30px); overflow: hidden; background: linear-gradient(160deg, #0a2348, var(--surface) 70%); }
+.readout > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.readout > div:last-child { border-bottom: 0; }
+.readout dt { color: #7f9cc2; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.readout dd { margin: 0; color: var(--text); font-weight: 550; overflow-wrap: anywhere; }
+.readout dd a { color: var(--sky); }
+.readout dd a:hover { text-decoration: underline; }
+.readout-big { color: var(--gold) !important; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 2.4rem; line-height: 1; text-shadow: 0 0 24px rgba(255, 192, 65, 0.45); }
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.principles li { padding: 26px; }
+.principles li::marker { content: none; }
+.principles p { margin-top: 8px; color: var(--muted); }
+.loop-title { margin-top: clamp(48px, 6vw, 72px); color: var(--muted); font-size: 1.15rem; font-weight: 550; }
+.loop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin-top: 24px; }
 .stage-card { --light: var(--sky); padding: 28px; }
 .stage-card:last-child { --light: var(--gold); }
 .stage-card:not(:last-child) > .stage-icon::after { content: ""; position: absolute; top: 58px; left: 100%; width: 34px; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent) no-repeat -34px 0 / 34px 3px, rgba(92, 158, 235, 0.3); animation: hop 6s linear calc(var(--step) * 2s + 1.6s) infinite; }
@@ -298,6 +317,7 @@ img { max-width: 100%; height: auto; }
   .hero-copy { display: grid; justify-items: center; }
   .actions { justify-content: center; }
   .loop { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .about-grid, .principles { grid-template-columns: minmax(0, 1fr); }
   .stage-card:not(:last-child) > .stage-icon::after { top: 100%; left: 56px; width: 3px; height: 26px; background: linear-gradient(transparent, var(--gold), transparent) no-repeat 0 -26px / 3px 26px, rgba(92, 158, 235, 0.3); animation-name: drop; }
   @keyframes drop { 0% { background-position: 0 -26px, 0 0; } 9%, 100% { background-position: 0 26px, 0 0; } }
 }
@@ -305,7 +325,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 640px) {
   .topbar { padding-left: 14px; }
   .topbar nav a { padding: 10px 11px; }
-  .topbar nav a[href="#how"] { display: none; }
+  .readout > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .brand-second { display: none; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card:nth-child(n) { grid-column: auto; display: flex; }

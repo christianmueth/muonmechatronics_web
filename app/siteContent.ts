@@ -77,6 +77,22 @@ export const products: Product[] = [
   },
 ];
 
+/** How we build, shown under About. */
+export const principles = [
+  {
+    title: "The whole system",
+    text: "We think like engineers about the whole machine: what goes in, how it is decided, and what comes out ready to use.",
+  },
+  {
+    title: "Finished, not just a chat",
+    text: "Each product ends in something you can keep: a document, a deck, flashcards, artwork, a video, a song or a budget.",
+  },
+  {
+    title: "One family",
+    text: "Six products share one way of working, so once you know one, the rest feel familiar.",
+  },
+] as const;
+
 /** How the software works, in the three stages of any mechatronic system. */
 export const loop = [
   {
