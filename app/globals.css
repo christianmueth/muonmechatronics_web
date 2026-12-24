@@ -266,6 +266,8 @@ img { max-width: 100%; height: auto; }
 .readout dd { margin: 0; color: var(--text); font-weight: 550; overflow-wrap: anywhere; }
 .readout dd a { color: var(--sky); }
 .readout dd a:hover { text-decoration: underline; }
+.readout-email { grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; }
+.readout-email dd { white-space: nowrap; font-size: clamp(0.82rem, 3.8vw, 1.0625rem); }
 .readout-big { color: var(--gold) !important; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 2.4rem; line-height: 1; text-shadow: 0 0 24px rgba(255, 192, 65, 0.45); }
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
 .principles li { padding: 26px; }
@@ -293,7 +295,8 @@ img { max-width: 100%; height: auto; }
 .contact { --light: var(--gold); display: flex; align-items: center; gap: clamp(24px, 5vw, 72px); width: min(1200px, 100% - 40px); margin: clamp(64px, 9vw, 120px) auto 0; padding: clamp(28px, 5vw, 60px); background: linear-gradient(110deg, #0a2348, var(--surface) 62%); }
 .contact-mark { flex: none; width: clamp(110px, 15vw, 180px); filter: drop-shadow(0 0 34px rgba(58, 160, 255, 0.55)); animation: bob 5s ease-in-out infinite; }
 .contact p { max-width: 34rem; margin: 14px 0 26px; }
-.contact .button { overflow-wrap: anywhere; }
+/* The email stays on one line; on small screens the text gets smaller instead. */
+.contact .button { white-space: nowrap; }
 
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; width: min(1200px, 100% - 40px); margin: 56px auto 0; padding: 24px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.96rem; }
 .footer ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
@@ -337,7 +340,13 @@ img { max-width: 100%; height: auto; }
   .console-text { min-height: 2.7em; align-content: center; }
   .console-go { width: 100%; justify-content: center; }
   .contact { flex-direction: column; text-align: center; }
-  .contact .button { padding: 12px 18px; font-size: 0.98rem; }
+  .contact { padding: 28px 16px; }
+  .contact .button { padding: 12px 14px; font-size: clamp(0.76rem, 3.6vw, 0.98rem); }
+}
+
+/* The smallest phones: the three menu links still fit beside the logo. */
+@media (max-width: 380px) {
+  .topbar nav a { padding: 9px 7px; font-size: 0.94rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

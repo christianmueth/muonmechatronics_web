@@ -103,7 +103,7 @@ export default function Home() {
               <div><dt>Fields</dt><dd>Work · Study · Art · Video · Music · Money</dd></div>
               <div><dt>Founder</dt><dd>Christian Mueth</dd></div>
               <div><dt>Every product runs</dt><dd>Sense <span aria-hidden="true">→</span> Decide <span aria-hidden="true">→</span> Act</dd></div>
-              <div><dt>Contact</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL.split("@")[0]}@<wbr />{CONTACT_EMAIL.split("@")[1]}</a></dd></div>
+              <div className="readout-email"><dt>Contact</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
             </dl>
           </div>
 
@@ -136,7 +136,7 @@ export default function Home() {
           <div>
             <h2>Have something for us to build?</h2>
             <p>Write to us about partnerships, applied AI projects or any of the products.</p>
-            <a className="button button-main" href={`mailto:${CONTACT_EMAIL}`}><span>{CONTACT_EMAIL.split("@")[0]}@<wbr />{CONTACT_EMAIL.split("@")[1]}</span></a>
+            <a className="button button-main" href={`mailto:${CONTACT_EMAIL}`}><span>{CONTACT_EMAIL}</span></a>
           </div>
         </section>
       </main>
